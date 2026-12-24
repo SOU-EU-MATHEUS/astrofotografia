@@ -44,13 +44,13 @@ header p{max-width:70ch;margin:0 0 6px;color:#d6d3ca}
 </style>
 <header class="band"><div class="wrap">
   <h1>Alvos para a sua Sony com as Samyang 135 mm e 12 mm</h1>
-  <p>Céu Bortle 3–4, a partir de São Paulo (23° S), com rastreador equatorial. Cada linha mostra o objeto e o que ele é, os meses em que ele fica alto no começo da noite e quanto tempo de exposição juntar para o resultado ficar bonito no processamento. No fim da página estão as cores do céu profundo e as instruções para a noite de fotos.</p>
+  <p>Céu Bortle 3–4, a partir de São Paulo (23° S), com rastreador equatorial. Cada linha mostra o objeto e o que ele é, os meses em que ele fica alto no começo da noite e quanto tempo de exposição juntar para o resultado ficar bonito no processamento. No fim da página estão as cores do céu profundo, as instruções para a noite de fotos e o passo a passo dos alinhamentos polar e estelar.</p>
   <p class="meta">Tempos para f/2.8, ISO 800 e subexposições de 60 s na 135 mm (salvo indicação). São estimativas de prática para o seu equipamento, não valores fixos: mais tempo sempre melhora.</p>
   <div class="ctrl">
     <div><label>Lente</label><div class="seg" id="lens"><button data-v="all" aria-pressed="true">Todas</button><button data-v="135" aria-pressed="false">135 mm</button><button data-v="12" aria-pressed="false">12 mm</button></div></div>
     <div><label>Mês</label><div class="seg m" id="months"></div></div>
     <label class="chk"><input type="checkbox" id="only"> Só o que está em época no mês</label>
-    <div><label>Na noite das fotos</label><div class="seg"><button type="button" class="redbtn" aria-pressed="false">Modo vermelho</button><a class="jump" href="#noite">Instruções para a noite ↓</a></div></div>
+    <div><label>Na noite das fotos</label><div class="seg"><button type="button" class="redbtn" aria-pressed="false">Modo vermelho</button><a class="jump" href="#noite">Instruções para a noite ↓</a><a class="jump" href="#alinhamento">Alinhamento polar e estelar ↓</a></div></div>
   </div>
 </div></header>
 
@@ -359,7 +359,7 @@ html.red #redov{display:block}
   <div class="etapa"><h3><span>3</span>No local, antes de começar</h3>
     <ul class="ck">
       <li><label><input type="checkbox"><span><b>Chegue ainda claro.</b> Monte o tripé firme, nivelado e longe de luzes de casas e estradas.</span></label></li>
-      <li><label><input type="checkbox"><span><b>Alinhamento polar:</b> aponte o eixo do rastreador para o polo sul celeste, perto da constelação do Oitante. Um app de luneta polar (por exemplo, PS Align Pro) mostra onde posicionar as estrelas no visor. Quanto melhor o alinhamento, mais longas podem ser as fotos.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Alinhamento polar:</b> aponte o eixo do rastreador para o polo sul celeste, perto da constelação do Oitante. Um app de luneta polar (por exemplo, PS Align Pro) mostra onde posicionar as estrelas no visor. Quanto melhor o alinhamento, mais longas podem ser as fotos. Com o KStars e o OnStep, siga o <a href="#alinhamento">passo a passo dos alinhamentos</a>.</span></label></li>
       <li><label><input type="checkbox"><span>Equilibre a câmera no rastreador e aperte bem todos os parafusos.</span></label></li>
       <li><label><input type="checkbox"><span><b>Foco:</b> aponte para uma estrela brilhante, amplie a tela no máximo e gire o anel até a estrela virar o menor ponto possível. Depois prenda o anel com fita crepe.</span></label></li>
       <li><label><input type="checkbox"><span><b>Enquadramento:</b> faça uma foto de teste com ISO 6400 e 5 s para achar o objeto. Depois volte para o ISO normal.</span></label></li>
@@ -410,6 +410,127 @@ html.red #redov{display:block}
     </ul>
     <p class="sm" style="margin:10px 0 0">Os scripts de hoje ainda não aplicam flats, bias e darks. Guardadas nas subpastas, essas fotos ficam prontas para quando o script for atualizado para usá-las.</p></div>
 </div></section>
+<style>
+.alin{background:radial-gradient(900px 300px at 10% 0%,#0f2c38 0%,transparent 60%)}
+.alin h2{scroll-margin-top:12px}
+.alin .sub{font:700 clamp(23px,2.8vw,28px)/1.2 "Barlow Condensed",sans-serif;margin:30px 0 4px;scroll-margin-top:12px}
+.alin .sub+p{max-width:72ch;color:#d6d3ca;margin:0 0 14px}
+.alin .bt{font:600 .92em Barlow,sans-serif;background:#0a0d16;border:1px solid #3a4160;border-radius:6px;padding:1px 7px;color:var(--ink);white-space:nowrap}
+.alin .ck input:checked+span .bt{color:var(--mute)}
+.alin .dese{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px;margin:0 0 16px}
+.alin figure{margin:0;background:#0a0d16;border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px}
+.alin figure svg{display:block;width:100%;height:auto}
+.alin figure text{font:600 13px Barlow,sans-serif;fill:var(--ink)}
+.alin figcaption{font-size:14px;line-height:1.5;color:#cfccc3;margin-top:8px}
+.alin .cfg{margin-bottom:12px}
+html.red .alin a,html.red .jump{color:var(--ink)}
+</style>
+<section class="band noite alin" id="alinhamento"><div class="wrap">
+  <h2>Alinhamento polar e estelar com o KStars</h2>
+  <p class="lead">Passo a passo para a câmera Sony com a 135 mm e a montagem com OnStep, pelo Ekos, o painel de captura do KStars. Funciona sem internet. Faça nesta ordem, toda vez que montar o tripé: <b>primeiro o polar, depois o estelar</b>.</p>
+  <div class="nbar"><button type="button" class="redbtn" aria-pressed="false">Modo vermelho</button><button type="button" id="alreset">Desmarcar tudo</button><span class="prog" id="alprog"></span></div>
+
+  <div class="dese">
+    <figure><svg viewBox="0 0 340 200" role="img" aria-label="Três fotos tiradas em arco em volta do eixo da montagem, que está um pouco longe do polo sul celeste">
+      <g fill="#fff"><circle cx="28" cy="30" r="1.2"/><circle cx="70" cy="150" r="1"/><circle cx="120" cy="22" r=".9"/><circle cx="300" cy="172" r="1.3"/><circle cx="318" cy="40" r="1"/><circle cx="238" cy="20" r="1.1"/><circle cx="40" cy="96" r="1"/><circle cx="290" cy="112" r=".9"/></g>
+      <path d="M84 118A88 88 0 0 1 256 118" fill="none" stroke="#9aa0b5" stroke-width="1.5" stroke-dasharray="5 5"/>
+      <g fill="#33141f" stroke="#ff5d73" stroke-width="2">
+        <rect x="-24" y="-16" width="48" height="32" transform="translate(94 90) rotate(-60)"/>
+        <rect x="-24" y="-16" width="48" height="32" transform="translate(170 48)"/>
+        <rect x="-24" y="-16" width="48" height="32" transform="translate(246 90) rotate(60)"/></g>
+      <g text-anchor="middle"><text x="94" y="95">1</text><text x="170" y="53">2</text><text x="246" y="95">3</text></g>
+      <path d="M163 136h14M170 129v14" stroke="#ebe8df" stroke-width="2.5"/><text x="156" y="141" text-anchor="end">eixo da montagem</text>
+      <circle cx="206" cy="160" r="7" fill="none" stroke="#f2c66d" stroke-width="2.5"/><circle cx="206" cy="160" r="2" fill="#f2c66d"/><text x="220" y="165">polo sul celeste</text>
+      <path d="M177 141L198 155" stroke="#f2c66d" stroke-width="2" stroke-dasharray="3 3"/></svg>
+      <figcaption><b>Polar:</b> três fotos em arco mostram em volta de que ponto a montagem gira. Você mexe nos parafusos até esse ponto cair em cima do polo.</figcaption></figure>
+    <figure><svg viewBox="0 0 340 200" role="img" aria-label="Antes da correção o alvo aparece no canto do quadro; depois aparece no centro">
+      <g fill="none" stroke="#9aa0b5" stroke-width="2"><rect x="14" y="44" width="132" height="88"/><rect x="194" y="44" width="132" height="88"/></g>
+      <path d="M73 88h14M80 81v14M253 88h14M260 81v14" stroke="#9aa0b5" stroke-width="1.5"/>
+      <g fill="#fff"><circle cx="36" cy="66" r="1.1"/><circle cx="62" cy="116" r="1"/><circle cx="96" cy="60" r=".9"/><circle cx="216" cy="118" r="1"/><circle cx="302" cy="64" r="1.1"/><circle cx="286" cy="112" r=".9"/></g>
+      <circle cx="122" cy="112" r="9" fill="#ff5d73" fill-opacity=".45" stroke="#ff5d73" stroke-width="2"/>
+      <circle cx="260" cy="88" r="9" fill="#ff5d73" fill-opacity=".45" stroke="#ff5d73" stroke-width="2"/>
+      <path d="M156 88h26M175 81l8 7-8 7" fill="none" stroke="#f2c66d" stroke-width="2.5"/>
+      <g text-anchor="middle"><text x="80" y="32">Foto 1: alvo fora do centro</text><text x="260" y="32">Corrigido</text><text x="170" y="164">o Ekos reconhece as estrelas</text><text x="170" y="182">e move a montagem sozinho</text></g></svg>
+      <figcaption><b>Estelar:</b> a foto diz para onde a câmera aponta de verdade. O Ekos corrige a posição e centraliza o alvo, sem alinhar estrela por estrela.</figcaption></figure>
+  </div>
+
+  <div class="etapa"><h3><span>1</span>Preparar a montagem e o Mac</h3>
+    <ul class="ck">
+      <li><label><input type="checkbox"><span><b>Tripé nivelado e firme</b>, com a câmera equilibrada nos dois eixos e os cabos com folga para a montagem girar.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Eixo polar para o sul verdadeiro.</b> Na bússola, olhando para o sul, vire cerca de 21° para a direita (valor para o Sudeste). Ajuste a escala de latitude da montagem para a latitude do lugar.<small>Não precisa ficar perfeito: o alinhamento polar corrige o resto.</small></span></label></li>
+      <li><label><input type="checkbox"><span><b>Posição inicial:</b> contrapeso para baixo e lente apontada na direção do polo sul, paralela ao eixo polar. Só então ligue o OnStep.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Foco pronto</b> e anel preso com fita. Com estrelas borradas o Ekos não reconhece o céu.</span></label></li>
+      <li><label><input type="checkbox"><span>Conecte o Mac na rede Wi-Fi do OnStep e a câmera no cabo USB, ligada e em modo M.</span></label></li>
+      <li><label><input type="checkbox"><span>Se o Mac “roubar” a câmera, abra o Terminal, cole a linha abaixo e deixe a janela aberta durante a noite. Para encerrar, tecle Control + C.</span></label>
+        <div class="pasta">while true; do killall ptpcamerad 2&gt;/dev/null; sleep 1; done</div></li>
+      <li><label><input type="checkbox"><span>No KStars, confira o <b>local e a hora</b>. Se estiverem errados, a montagem aponta para o lugar errado.</span></label></li>
+      <li><label><input type="checkbox"><span>Abra o Ekos, escolha o perfil da câmera com a montagem e inicie. A câmera e o OnStep precisam aparecer conectados.</span></label></li>
+    </ul></div>
+
+  <div class="etapa"><h3><span>2</span>Conferir a aba Align</h3>
+    <p>É o ícone de alvo no Ekos. Estes valores servem para os dois alinhamentos.</p>
+    <dl class="cfg">
+      <div><dt>Train</dt><dd>O conjunto com a Sony, a 135 mm e o OnStep</dd></div>
+      <div><dt>FOV</dt><dd>Cerca de 597' × 399'. Se estiver muito diferente, a lente ou o sensor estão errados</dd></div>
+      <div><dt>Solver Mode</dt><dd>StellarSolver, que resolve no próprio Mac</dd></div>
+      <div><dt>Exp</dt><dd>5 s para começar</dd></div>
+      <div><dt>ISO</dt><dd>800 a 1600</dd></div>
+      <div><dt>Accuracy</dt><dd>30 (segundos de arco); até 60 também fica ótimo na 135 mm</dd></div>
+    </dl></div>
+
+  <h3 class="sub" id="polar">Alinhamento polar</h3>
+  <p>Deixa o eixo da montagem paralelo ao eixo da Terra, para as estrelas não riscarem. Você ajusta com as mãos, nos parafusos da montagem.</p>
+
+  <div class="etapa"><h3><span>3</span>Medir o erro</h3>
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>Na aba Align, abra <span class="bt">Polar Alignment</span>.</span></label></li>
+      <li><label><input type="checkbox"><span>Deixe a câmera apontada para perto do polo sul.<small>Tem prédio, morro ou árvore na frente? Aponte para outra parte do céu, perto da linha norte-sul que passa por cima da sua cabeça (o meridiano), com 30° a 60° de céu livre para leste ou oeste.</small></span></label></li>
+      <li><label><input type="checkbox"><span>Escolha a direção com <b>céu livre</b> (East ou West), <b>30°</b> por giro e o giro automático, com a opção manual desmarcada.<small>Se aparecer o aviso de que a montagem vai cruzar o meridiano, cancele e escolha a outra direção.</small></span></label></li>
+      <li><label><input type="checkbox"><span>Clique em <span class="bt">Start</span> e não encoste em nada. O Ekos tira três fotos e gira a montagem entre elas. Fique de olho nos cabos e no tripé e, se algo for bater, pare o movimento na hora.</span></label></li>
+      <li><label><input type="checkbox"><span>No fim aparece o erro de <b>altitude</b> (para cima ou para baixo) e de <b>azimute</b> (para os lados), com setas indicando a direção.</span></label></li>
+    </ul></div>
+
+  <div class="etapa"><h3><span>4</span>Corrigir nos parafusos</h3>
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>Escolha o método <span class="bt">Plate Solve</span>, deixe o intervalo em 2 s e clique em <span class="bt">Refresh</span>. O Ekos passa a fotografar sem parar e a atualizar a linha <b>Updated Error</b>.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Primeiro a altitude:</b> solte um pouco um dos parafusos de latitude e aperte o do lado oposto. Mexa devagar e espere o número atualizar antes de mexer de novo.</span></label></li>
+      <li><label><input type="checkbox"><span><b>Depois o azimute:</b> faça o mesmo com os dois parafusos laterais, que giram a montagem para a esquerda ou para a direita.</span></label></li>
+      <li><label><input type="checkbox"><span>Pare quando o erro total ficar <b>abaixo de 5'</b>. Abaixo de 2' está excelente, e menos de 1' não precisa de mais nada.<small>Estimativa para a 135 mm: com 5' de erro, a estrela anda só cerca de 0,2 pixel numa foto de 60 s.</small></span></label></li>
+      <li><label><input type="checkbox"><span>Aperte todos os parafusos <b>olhando o número</b>, porque o aperto pode mudar o ajuste. Depois clique em <span class="bt">Stop</span>.</span></label></li>
+      <li><label><input type="checkbox"><span>Se o erro inicial era grande (mais de 1°), repita a medição desde a etapa 3 para confirmar.</span></label></li>
+    </ul>
+    <div class="aviso"><b>A partir daqui, não mexa mais no tripé nem nesses parafusos.</b> Se alguém esbarrar no tripé, refaça o alinhamento polar.</div></div>
+
+  <h3 class="sub" id="estelar">Alinhamento estelar</h3>
+  <p>Ensina à montagem para onde a câmera está olhando, para ela achar e centralizar os alvos. Aqui você não mexe em parafuso nenhum.</p>
+
+  <div class="etapa"><h3><span>5</span>Apontar e corrigir</h3>
+    <ul class="ck">
+      <li><label><input type="checkbox"><span>No mapa do KStars, clique com o botão direito numa <b>estrela brilhante</b> longe do polo (mais de 20°) e a meia altura no céu. No menu do OnStep, mande a montagem ir até ela (<span class="bt">Slew</span> ou <span class="bt">Goto</span>).</span></label></li>
+      <li><label><input type="checkbox"><span>Espere a montagem parar. É normal a estrela não ficar no centro nesta primeira vez.</span></label></li>
+      <li><label><input type="checkbox"><span>Na aba Align, em <b>Solver Action</b>, marque <span class="bt">Slew to Target</span>.</span></label></li>
+      <li><label><input type="checkbox"><span>Clique em <span class="bt">Capture &amp; Solve</span>. O Ekos fotografa, reconhece as estrelas, corrige a montagem e repete até o erro ficar menor que o valor de Accuracy.</span></label></li>
+      <li><label><input type="checkbox"><span>Confira em <b>Solution Results</b> se terminou sem erro.</span></label></li>
+      <li><label><input type="checkbox"><span>Agora mande a montagem para o <b>alvo da noite</b> e clique em <span class="bt">Capture &amp; Solve</span> de novo. Repita sempre que trocar de alvo.</span></label></li>
+      <li><label><input type="checkbox"><span>Faça uma foto de teste com a exposição escolhida e amplie: alvo no centro e estrelas redondas. Pode começar a sessão.</span></label></li>
+    </ul>
+    <dl class="cfg">
+      <div><dt>Sync</dt><dd>Só informa à montagem onde ela está. Não centraliza</dd></div>
+      <div><dt>Slew to Target</dt><dd>Informa e centraliza o alvo. É o que você vai usar quase sempre</dd></div>
+      <div><dt>Nothing</dt><dd>Só mostra a posição, sem corrigir nada</dd></div>
+    </dl></div>
+
+  <div class="etapa"><h3><span>?</span>Se der errado</h3>
+    <dl class="cfg">
+      <div><dt>O Ekos não reconhece as estrelas</dt><dd>Confira tampa, foco e nuvens. Depois aumente a exposição para 8 a 10 s. Veja também se o FOV está certo</dd></div>
+      <div><dt>Botões apagados</dt><dd>A câmera ou o OnStep não está conectado. Confira o cabo e a rede Wi-Fi</dd></div>
+      <div><dt>A montagem vai para o lado errado</dt><dd>Pare o movimento. Confira local, hora e a posição inicial (contrapeso para baixo, lente para o polo sul)</dd></div>
+      <div><dt>O erro polar aumenta quando você ajusta</dt><dd>Você está girando para o lado contrário. Volte e gire para o outro lado</dd></div>
+      <div><dt>A correção estelar repete sem parar</dt><dd>Aumente Accuracy para 60 a 120. Na 135 mm, isso ainda deixa o alvo no centro</dd></div>
+      <div><dt>Estrelas riscadas mesmo assim</dt><dd>Confira o equilíbrio, o vento e os parafusos. Meça o erro polar de novo e, se preciso, diminua o tempo das fotos</dd></div>
+    </dl></div>
+  <p class="sm">Baseado no <a href="https://kstars-docs.kde.org/en/user_manual/ekos-align.html">manual oficial do Ekos</a>. Os nomes dos botões estão em inglês, como aparecem no KStars.</p>
+</div></section>
 <div id="redov" aria-hidden="true"></div>
 <script>
 {
@@ -429,5 +550,15 @@ setRed(red);
 }
 </script>
 
+<script>
+{
+const KEY='alvos-alinh',boxes=[...document.querySelectorAll('#alinhamento .ck input')],prog=document.getElementById('alprog');
+let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+const upd=()=>{prog.textContent=boxes.filter(b=>b.checked).length+' de '+boxes.length+' itens marcados'};
+boxes.forEach((b,i)=>{b.checked=!!saved[i];b.addEventListener('change',()=>{saved[i]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}upd()})});
+document.getElementById('alreset').addEventListener('click',()=>{saved={};boxes.forEach(b=>b.checked=false);try{localStorage.removeItem(KEY)}catch(e){}upd()});
+upd();
+}
+</script>
 </body>
 </html>
